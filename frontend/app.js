@@ -11,14 +11,29 @@ function chips(el, list, cur, key) {
   el.innerHTML = list.map(c => `<button class="chip" aria-pressed="${c === cur}" data-${key}="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
+
 function card(p) {
   const pic = p.image_url
-    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`
-    : '';
-  return `<article class="card"><div class="pic ${p.image_url ? '' : KIND[p.category] || ''}">${pic}${p.in_stock ? '' : '<span class="tag">Sold out</span>'}</div>
-  <div class="info"><h3>${esc(p.name)}</h3><small>${esc(p.subcategory || p.category)}</small>
-  ${p.description ? `<p>${esc(p.description)}</p>` : ''}<span class="price">${money(p.price)}</span></div></article>`;
+      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`
+      : '';
+
+  return `
+    <a class="card product-card" href="product.html?id=${encodeURIComponent(p.id)}">
+      <div class="pic ${p.image_url ? '' : KIND[p.category] || ''}">
+        ${pic}
+        ${p.in_stock ? '' : '<span class="tag">Sold out</span>'}
+      </div>
+
+      <div class="info">
+        <h3>${esc(p.name)}</h3>
+        <small>${esc(p.subcategory || p.category)}</small>
+        ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+        <span class="price">${money(p.price)}</span>
+      </div>
+    </a>
+  `;
 }
+
 
 async function load() {
   chips($('#cats'), CATS, cat, 'cat');

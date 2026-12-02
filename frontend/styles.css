@@ -77,3 +77,129 @@ input[type=checkbox]{width:auto;margin-right:8px}
  .item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* =================================
+   INDIVIDUAL PRODUCT DETAIL PAGE
+================================= */
+
+.product-page {
+ padding: 45px 0 80px;
+ min-height: 65vh;
+}
+
+.back-link {
+ display: inline-block;
+ margin-bottom: 30px;
+ color: inherit;
+ text-decoration: none;
+ font-size: 14px;
+ transition: opacity 0.2s ease;
+}
+
+.back-link:hover {
+ opacity: 0.65;
+}
+
+.product-details {
+ width: 100%;
+}
+
+.product-detail-layout {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 55px;
+ align-items: center;
+}
+
+.product-detail-picture {
+ width: 100%;
+ max-height: 650px;
+ overflow: hidden;
+ background: #f5f0e9;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+}
+
+.product-detail-image {
+ width: 100%;
+ height: 600px;
+ object-fit: contain;
+ display: block;
+}
+
+.product-no-image {
+ min-height: 400px;
+ width: 100%;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ color: #777;
+}
+
+.product-detail-info {
+ padding: 20px 0;
+}
+
+.product-category {
+ text-transform: uppercase;
+ letter-spacing: 2px;
+ font-size: 12px;
+ opacity: 0.7;
+ margin-bottom: 15px;
+}
+
+.product-detail-info h1 {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: clamp(32px, 4vw, 48px);
+ font-weight: 600;
+ margin: 0 0 18px;
+}
+
+.product-detail-price {
+ font-size: 25px;
+ font-weight: 500;
+ margin: 0 0 25px;
+}
+
+.product-description {
+ line-height: 1.8;
+ font-size: 15px;
+ opacity: 0.8;
+ margin-bottom: 25px;
+ white-space: pre-wrap;
+}
+
+.product-stock {
+ font-size: 14px;
+ margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+ .product-page {
+  padding: 25px 0 50px;
+ }
+
+ .product-detail-layout {
+  grid-template-columns: 1fr;
+  gap: 25px;
+ }
+
+ .product-detail-picture {
+  max-height: 480px;
+ }
+
+ .product-detail-image {
+  height: 450px;
+ }
+
+ .product-detail-info {
+  padding: 5px 0;
+ }
+}
+
+@media (max-width: 480px) {
+ .product-detail-image {
+  height: 350px;
+ }
+}
