@@ -12,27 +12,35 @@ function chips(el, list, cur, key) {
 }
 
 
+
 function card(p) {
+  console.log("CLICKABLE CARD FUNCTION RUNNING:", p.id);
+
   const pic = p.image_url
-      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`
+      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
       : '';
 
   return `
-    <a class="card product-card" href="product.html?id=${encodeURIComponent(p.id)}">
-      <div class="pic ${p.image_url ? '' : KIND[p.category] || ''}">
-        ${pic}
-        ${p.in_stock ? '' : '<span class="tag">Sold out</span>'}
-      </div>
+        <a href="product.html?id=${encodeURIComponent(p.id)}"
+           class="card product-card"
+           style="display:block; cursor:pointer; text-decoration:none; color:inherit;">
 
-      <div class="info">
-        <h3>${esc(p.name)}</h3>
-        <small>${esc(p.subcategory || p.category)}</small>
-        ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-        <span class="price">${money(p.price)}</span>
-      </div>
-    </a>
-  `;
+            <div class="pic">
+                ${pic}
+                ${p.in_stock ? '' : '<span class="tag">Sold out</span>'}
+            </div>
+
+            <div class="info">
+                <h3>${esc(p.name)}</h3>
+                <small>${esc(p.subcategory || p.category)}</small>
+                ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+                <span class="price">${money(p.price)}</span>
+            </div>
+
+        </a>
+    `;
 }
+
 
 
 async function load() {
