@@ -87,44 +87,5 @@ async function loadProduct() {
         `;
     }
 }
-function render(p) {
-    document.title = `${p.name} | Madhura Sarees`;
-    const images = p.images?.length ? p.images : [p.imageUrl];
-    const msg = encodeURIComponent(`Hi, I'm interested in ${p.name} (ID ${p.id})`);
 
-    box.innerHTML = `
-    <div class="detail-grid">
-      <div class="gallery">
-        <img id="main-img" class="main-img" src="${images[0]}" alt="${p.name}">
-        <div class="thumbs">
-          ${images.map((src, i) => `
-            <img src="${src}" class="${i === 0 ? "active" : ""}" data-src="${src}" alt="">
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="info">
-        <span class="category">${p.category}</span>
-        <h1>${p.name}</h1>
-        <p class="price">₹${p.price}</p>
-        <p class="desc">${p.description ?? ""}</p>
-        <ul class="specs">
-          ${p.fabric ? `<li><b>Fabric:</b> ${p.fabric}</li>` : ""}
-          ${p.color ? `<li><b>Color:</b> ${p.color}</li>` : ""}
-          ${p.careInstructions ? `<li><b>Care:</b> ${p.careInstructions}</li>` : ""}
-        </ul>
-        <a class="btn" target="_blank" rel="noreferrer"
-           href="https://wa.me/91XXXXXXXXXX?text=${msg}">Enquire on WhatsApp</a>
-      </div>
-    </div>`;
-
-    // thumbnail click swaps the main image
-    box.querySelectorAll(".thumbs img").forEach(t => {
-        t.addEventListener("click", () => {
-            document.getElementById("main-img").src = t.dataset.src;
-            box.querySelectorAll(".thumbs img").forEach(x => x.classList.remove("active"));
-            t.classList.add("active");
-        });
-    });
-}
 loadProduct();
