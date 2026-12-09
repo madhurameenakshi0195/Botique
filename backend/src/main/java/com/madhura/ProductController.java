@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
@@ -46,12 +48,8 @@ public class ProductController<ProductDetailDto> {
 
     @GetMapping("/{id}")
     public Product one(@PathVariable Long id) {
-        return find(id);
-    }
-
-    @GetMapping("/{id}")
-    public ProductDto getProduct(@PathVariable Long id) {
-        return ProductService.findById(id);
+        return repo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
 
