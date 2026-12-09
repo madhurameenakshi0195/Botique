@@ -41,6 +41,16 @@ function card(p) {
     `;
 }
 
+function renderProducts(products) {
+  const grid = document.getElementById("product-grid");
+  grid.innerHTML = products.map(p => `
+    <a class="product-card" href="product.html?id=${p.id}">
+      <img src="${p.imageUrl}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+    </a>
+  `).join("");
+}
 
 
 async function load() {

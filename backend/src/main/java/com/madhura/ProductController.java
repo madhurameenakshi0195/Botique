@@ -2,6 +2,7 @@ package com.madhura;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
@@ -11,7 +12,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/products")
-public class ProductController {
+public class ProductController<ProductDetailDto> {
     private static final Map<String, List<String>> CATEGORIES = Map.of(
             "Sarees", List.of(),
             "Jewellery", List.of("Necklace", "Earrings", "Bangles"),
@@ -47,6 +48,12 @@ public class ProductController {
     public Product one(@PathVariable Long id) {
         return find(id);
     }
+
+    @GetMapping("/{id}")
+    public ProductDto getProduct(@PathVariable Long id) {
+        return ProductService.findById(id);
+    }
+
 
     // ---------- admin only (token checked in WebConfig) ----------
     @PostMapping
