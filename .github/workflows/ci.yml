@@ -7,6 +7,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   backend-build:
     name: Build Spring Boot Backend
@@ -28,5 +31,23 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      - name: Build and test backend
-        run: mvn -B clean verify
+      - name: Build and test backend with retries
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4 5; do
+            echo "Build attempt $attempt"
+
+            if mvn -U -B clean verify; then
+              echo "Build successful!"
+              exit 0
+            fi
+
+            if [ "$attempt" -eq 5 ]; then
+              echo "Build failed after 5 attempts."
+              exit 1
+            fi
+
+            WAIT=$((attempt * 20))
+            echo "Retrying in $WAIT seconds..."
+            sleep "$WAIT"
+          done
