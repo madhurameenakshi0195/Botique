@@ -31,23 +31,21 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      - name: Build and test backend with retries
-        shell: bash
+      - name: Configure Maven Central mirror
         run: |
-          for attempt in 1 2 3 4 5; do
-            echo "Build attempt $attempt"
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'EOF'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+            <mirrors>
+              <mirror>
+                <id>google-maven-central</id>
+                <name>Google Maven Central Mirror</name>
+                <url>https://maven-central.storage-download.googleapis.com/maven2</url>
+                <mirrorOf>central</mirrorOf>
+              </mirror>
+            </mirrors>
+          </settings>
+          EOF
 
-            if mvn -U -B clean verify; then
-              echo "Build successful!"
-              exit 0
-            fi
-
-            if [ "$attempt" -eq 5 ]; then
-              echo "Build failed after 5 attempts."
-              exit 1
-            fi
-
-            WAIT=$((attempt * 20))
-            echo "Retrying in $WAIT seconds..."
-            sleep "$WAIT"
-          done
+      - name: Build and test backend
+        run: mvn -B clean verify
