@@ -1,5 +1,6 @@
 package com.madhura;
 
+import com.madhura.Service.ImageStorageService;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,14 +24,14 @@ public class ProductController<ProductDetailDto> {
             "Women's essentials", List.of());
 
     private final ProductRepository repo;
-    private final CloudinaryService cloudinaryService;
+    private final ImageStorageService imageStorageService;
 
     public ProductController(
             ProductRepository repo,
-            CloudinaryService cloudinaryService) {
+            ImageStorageService imageStorageService) {
 
         this.repo = repo;
-        this.cloudinaryService = cloudinaryService;
+        this.imageStorageService = imageStorageService;
     }
 
     // ---------- public: read only ----------
@@ -74,7 +75,7 @@ public class ProductController<ProductDetailDto> {
     public Map<String, String> uploadImage(
             @RequestParam("file") MultipartFile file) throws IOException {
 
-        String imageUrl = cloudinaryService.upload(file);
+        String imageUrl = imageStorageService.upload(file);
 
         return Map.of("imageUrl", imageUrl);
     }
